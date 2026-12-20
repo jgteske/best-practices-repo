@@ -50,7 +50,9 @@ It currently holds these guides:
   which layer, provisioning, OS hardening and patching, deploying with Coolify,
   Docker setups, automating it all with CI/CD, day-to-day operations and backups,
   and a walkthrough for running your own server.
-- **[AI Agents on a Server](docs/ai)** - installing Paperclip with Docker, working
+- **[AI Agents](docs/ai)** - setting up Claude Code in a repository
+  (`CLAUDE.md`, permissions, a tested guard hook, skills, subagents, MCP), then
+  installing Paperclip with Docker, working
   with agents (tasks, instructions, schedules, workspaces), and managing them
   (budgets, security limits, secrets, backups, updates).
 

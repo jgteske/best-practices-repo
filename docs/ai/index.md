@@ -1,4 +1,13 @@
-# AI Agents on a Server
+# AI Agents
+
+Two settings, with the same concerns: an agent working in **your repository**,
+and agents running unattended **on a server**. In both, the agent should know
+the project's rules, be able to do only what it needs, and be easy to check.
+The [Claude Code pages](./claude-code-setup) cover the repository: committed
+instructions, permissions, hooks and skills. The rest of this section covers
+the server.
+
+## Agents on a server
 
 An AI agent left running on a server is a program that spends money, runs commands
 and acts on what it reads, often while nobody is watching. So you need more than a
@@ -38,6 +47,9 @@ flowchart LR
 
 | Page | Focus |
 | --- | --- |
+| [Claude Code in a Repository](./claude-code-setup) | `CLAUDE.md`, settings files, and permission rules: what to commit, and what rules don't protect. |
+| [Claude Code Hooks](./claude-code-hooks) | A tested guard hook that fails closed, exit codes and decisions, and other useful hooks. |
+| [Skills, Subagents & MCP](./claude-code-skills-and-mcp) | Task-specific skills, subagents with their own context and tools, and MCP servers without committed secrets. |
 | [Installing Paperclip](./paperclip-install) | Choosing a mode, Docker Compose, claiming the instance, HTTPS, and the npm alternative. |
 | [Private Access with Tailscale](./paperclip-tailscale) | The recommended setup: an HTTPS address only your devices can reach, a tailnet policy that contains the server, and a closed firewall. |
 | [Working with Agents](./paperclip-agents) | Your first company and agent, tasks, instructions, hiring, schedules and workspaces. |

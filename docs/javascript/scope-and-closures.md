@@ -101,6 +101,7 @@ The important pair in that output:
 - **An arrow function inside a method is almost always right.** It inherits the
   method's `this`, which is why callbacks written as arrows just work:
 
+<!-- inline-snippet: fragment, the class cut down to the one method that matters -->
 ```js
 class Poller {
   #interval;

@@ -12,6 +12,7 @@ threw that away.
 
 <<< ../../examples/typescript/classes/polymorphic-this.ts{1-68}
 
+<!-- inline-snippet: compile-error demo for the classes in the example above -->
 ```ts
 new BrokenPagedQuery().where("id = 1").limit(10);
 // ❌ Property 'limit' does not exist on type 'BrokenQuery'.
@@ -52,6 +53,8 @@ hands the same object back. Fine when the builder is created, used, and thrown
 away in a single expression.
 
 ::: warning A mutable builder has no branches
+<!-- inline-snippet: fragment, a pitfall of the mutable builder above -->
+
 ```ts
 const shared = new MutableRequestBuilder().url("/users");
 const asJson = shared.header("accept", "json");

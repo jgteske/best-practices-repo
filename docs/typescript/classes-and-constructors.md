@@ -45,6 +45,7 @@ The trap is that a field initializer **cannot see a parameter property**. Field
 initializers run when the instance is created; parameter properties are assigned
 in the constructor *body*, which is later:
 
+<!-- inline-snippet: anti-pattern, one compile error and one runtime bug -->
 ```ts
 // the direct read: caught
 class Widget {
@@ -81,6 +82,7 @@ This one is not optional. With `target: ES2022`, a field declaration emits a
 real class field, so redeclaring a base class property in a subclass silently
 overwrites whatever the base constructor assigned:
 
+<!-- inline-snippet: anti-pattern and its fix, side by side -->
 ```ts
 class DogShelter extends Shelter {
   resident: Dog;    // ❌ emits a field initialized to undefined; the base's value is gone

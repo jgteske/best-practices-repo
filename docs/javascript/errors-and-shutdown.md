@@ -34,6 +34,7 @@ catch (error) {
 
 ## Subclass, and set `name`
 
+<!-- inline-snippet: excerpt of examples/javascript/node/graceful-shutdown.mjs -->
 ```js
 class ConfigError extends Error {
   constructor(message, options) {
@@ -62,6 +63,7 @@ failure visible in the signature and impossible to forget. See
 
 ## Keep the cause
 
+<!-- inline-snippet: fragment, the pattern on its own outside a function -->
 ```js
 try {
   return await loadProfile(id);
@@ -80,6 +82,7 @@ the shape: handle the case you understand, and let everything else travel.
 
 ## The two process-level safety nets
 
+<!-- inline-snippet: excerpt of examples/javascript/node/graceful-shutdown.mjs -->
 ```js
 process.on("uncaughtException", (error, origin) => {
   console.error(`[fatal] uncaught ${origin}:`, error.message);
@@ -88,7 +91,7 @@ process.on("uncaughtException", (error, origin) => {
 });
 
 process.on("unhandledRejection", (reason) => {
-  console.error("[fatal] unhandled rejection:", reason);
+  console.error("[fatal] unhandled rejection:", reason instanceof Error ? reason.message : reason);
   process.exitCode = 1;
 });
 ```
@@ -125,6 +128,7 @@ window or it does not happen. More on signals in
 
 ## Draining
 
+<!-- inline-snippet: excerpt of examples/javascript/node/graceful-shutdown.mjs -->
 ```js
 let shuttingDown = false;
 
@@ -135,7 +139,7 @@ async function shutdown(signal) {
   server.close();                  // stop accepting; let existing requests finish
 
   const deadline = setTimeout(() => {
-    console.error("drain timed out - forcing exit");
+    console.error("  drain timed out - forcing exit");
     process.exit(1);
   }, 5_000);
   deadline.unref();                // this timer must not itself hold the loop open

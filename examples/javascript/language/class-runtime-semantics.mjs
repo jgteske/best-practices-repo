@@ -9,6 +9,8 @@
  * Run: node examples/javascript/language/class-runtime-semantics.mjs
  */
 
+import assert from "node:assert/strict";
+
 // --- 1. The order everything runs in -------------------------------------------
 
 const steps = [];
@@ -267,3 +269,18 @@ console.log("  Deck.prototype ..................", [
   ...Object.getOwnPropertyNames(Deck.prototype),
   ...Object.getOwnPropertySymbols(Deck.prototype).map(String),
 ].join(", "));
+
+// --- 10. A base constructor that calls an override --------------------------------
+
+// The subclass's fields are assigned only after super() returns, so the override
+// runs while `label` doesn't exist yet.
+class Renderer {
+  constructor() { this.html = this.render(); }    // ❌ calls the override
+  render() { return "<base />"; }
+}
+class ButtonRenderer extends Renderer {
+  label = "OK";                                    // assigned after super() returned
+  render() { return `<button>${this.label}</button>`; }
+}
+assert.equal(new ButtonRenderer().html, "<button>undefined</button>");
+console.log("\nbase constructor calling an override:", new ButtonRenderer().html);

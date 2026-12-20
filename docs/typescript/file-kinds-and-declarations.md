@@ -22,6 +22,7 @@ and turning that parsing on costs you the angle bracket for anything else.
 That is why a generic arrow function breaks the moment you rename `.ts` to
 `.tsx`:
 
+<!-- inline-snippet: compile-error demo -->
 ```tsx
 // ❌ In a .tsx file, `<T>` opens a JSX tag.
 const identity = <T>(value: T): T => value;
@@ -84,6 +85,7 @@ every ambient module in it into an augmentation of a package that may not
 exist - and an augmentation of a non-existent module declares nothing at all.
 The failure surfaces far away, at the import site:
 
+<!-- inline-snippet: anti-pattern spread over two files -->
 ```ts
 // ❌ declarations.d.ts — the `export {}` makes this a MODULE
 export {};

@@ -41,6 +41,7 @@ and - the one that matters - no protection at all when `name` contains `../`.
 The containment check in the example is the pattern to memorise for any path
 built from outside input:
 
+<!-- inline-snippet: fragment, baseDir and the name come from the caller; a tested version is resolveInside() in examples/web/injection.mjs -->
 ```js
 const full = path.resolve(baseDir, userSuppliedName);
 if (full !== baseDir && !full.startsWith(baseDir + path.sep)) {
@@ -138,11 +139,12 @@ encoding. The two functions still worth importing are `fileURLToPath` and
 `pathToFileURL`, which convert between the `file://` URLs that ESM speaks and the
 plain paths that `node:fs` wants.
 
+<!-- inline-snippet: excerpt of examples/javascript/node/fs-and-path.mjs -->
 ```js
 const url = new URL("/v1/items?tag=a&tag=b", "https://api.example.com");
-url.searchParams.getAll("tag");        // ["a", "b"]
+assert.deepEqual(url.searchParams.getAll("tag"), ["a", "b"]);
 url.searchParams.set("page", "2");
-String(url);  // "https://api.example.com/v1/items?tag=a&tag=b&page=2"
+assert.equal(String(url), "https://api.example.com/v1/items?tag=a&tag=b&page=2");
 ```
 
 Never assemble a query string by hand; `searchParams` escapes correctly and you
@@ -174,6 +176,7 @@ special meaning. The same distinction as
 
 The promise-based versions come from `node:util`:
 
+<!-- inline-snippet: fragment, needs a git repository to run in -->
 ```js
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -191,6 +194,7 @@ const { stdout } = await run("git", ["rev-parse", "HEAD"]);
 processing, hashing, compression that has no streaming API. It is not for I/O -
 I/O already happens off-thread, and a worker would only add overhead.
 
+<!-- inline-snippet: fragment, needs a hash-worker.mjs and a payload -->
 ```js
 import { Worker } from "node:worker_threads";
 

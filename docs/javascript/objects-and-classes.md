@@ -90,6 +90,7 @@ is, always - a blocked write throws; in sloppy mode it fails silently.
 
 For a config object you want genuinely immutable, freeze recursively:
 
+<!-- inline-snippet: excerpt of examples/javascript/language/classes-and-prototypes.mjs -->
 ```js
 function deepFreeze(value) {
   for (const nested of Object.values(value)) {

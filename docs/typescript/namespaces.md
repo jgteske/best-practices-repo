@@ -19,6 +19,7 @@ JavaScript**:
 That compiles to an object plus an IIFE that fills it in - this is `tsc` output
 for the example above, comments stripped:
 
+<!-- inline-snippet: tsc's compiled output for the example above -->
 ```js
 export var Geometry;
 (function (Geometry) {
@@ -60,6 +61,8 @@ that survives into the output. Everything else this guide recommends is either
 erased at compile time or standard JavaScript.
 
 ::: warning A namespace inside a module is redundant
+<!-- inline-snippet: anti-pattern -->
+
 ```ts
 // ❌ utils.ts — the file is already a module
 export namespace StringUtils {
@@ -83,6 +86,7 @@ A library loaded by a `<script>` tag puts one object on the global scope. A
 namespace is the only way to describe that shape, which is why
 `node_modules/@types/react/index.d.ts` opens with exactly this:
 
+<!-- inline-snippet: quoted from @types/react -->
 ```ts
 export = React;
 export as namespace React;

@@ -5,6 +5,7 @@
  * Run: node examples/javascript/node/fs-and-path.mjs
  */
 
+import assert from "node:assert/strict";
 import { mkdtemp, writeFile, readFile, readdir, stat, rm, mkdir, appendFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -79,3 +80,9 @@ try {
 //
 // readFile pulls the whole file into memory. That is fine for a 4KB config and a
 // production incident for a 4GB log.
+
+// URLs: parse and build them with URL, never by string concatenation.
+const url = new URL("/v1/items?tag=a&tag=b", "https://api.example.com");
+assert.deepEqual(url.searchParams.getAll("tag"), ["a", "b"]);
+url.searchParams.set("page", "2");
+assert.equal(String(url), "https://api.example.com/v1/items?tag=a&tag=b&page=2");

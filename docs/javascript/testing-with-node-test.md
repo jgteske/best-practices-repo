@@ -128,6 +128,7 @@ than being commented out and forgotten.
 
 `mock.fn` wraps a function and records every call:
 
+<!-- inline-snippet: excerpt of examples/javascript/testing/cart.test.mjs -->
 ```js
 const lookup = mock.fn(async (sku) => (sku === "book" ? 1_200 : undefined));
 

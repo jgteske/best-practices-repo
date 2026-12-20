@@ -33,6 +33,8 @@ is irrelevant. For ten thousand model objects, it is the difference between one
 function and ten thousand.
 
 ::: warning Every one of these compiles
+<!-- inline-snippet: anti-pattern, each line compiles and loses this -->
+
 ```ts
 setTimeout(stopwatch.tick, 0);
 [1, 2, 3].forEach(stopwatch.tick);

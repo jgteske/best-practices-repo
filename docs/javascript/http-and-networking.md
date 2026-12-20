@@ -38,6 +38,7 @@ route match treats `/users/../admin` as `/users/…`. `URL` normalises.
 
 ### Every `async` handler needs a `try`/`catch`
 
+<!-- inline-snippet: excerpt of examples/javascript/node/http-server.mjs -->
 ```js
 try {
   await handler(request, response);
@@ -54,10 +55,14 @@ response.
 
 ### Bound the request body
 
+<!-- inline-snippet: excerpt of examples/javascript/node/http-server.mjs -->
 ```js
 for await (const chunk of request) {
   size += chunk.length;
-  if (size > limitBytes) { request.destroy(); throw new Error("request body too large"); }
+  if (size > limitBytes) {
+    request.destroy();
+    throw new Error("request body too large");
+  }
   chunks.push(chunk);
 }
 ```
@@ -96,6 +101,7 @@ common `fetch` bug - a `try`/`catch` around a fetch with no `response.ok` check
 treats every server error as a success.
 :::
 
+<!-- inline-snippet: simplified from the full example at the top of this page -->
 ```js
 const response = await fetch(url, { signal: AbortSignal.timeout(5_000) });
 if (!response.ok) {
@@ -127,6 +133,7 @@ already created something), on connection errors and `5xx`/`429` - never on
 `4xx`, which will fail identically forever. Back off exponentially with jitter,
 and respect `Retry-After` when the server sends it:
 
+<!-- inline-snippet: fragment, url and delay come from the surrounding code -->
 ```js
 for (let attempt = 0; ; attempt++) {
   try {

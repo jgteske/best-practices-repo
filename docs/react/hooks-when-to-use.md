@@ -53,6 +53,7 @@ compares by identity**:
 - the function is a **dependency of another hook** (`useEffect`, `useMemo`, or
   another `useCallback`).
 
+<!-- inline-snippet: fragment from inside a component, one worthwhile and one pointless case -->
 ```tsx
 // ✅ Worth it: handler passed to a memoized child (see general-best-practices).
 const handleSelect = useCallback((id: string) => setSelected(id), []);

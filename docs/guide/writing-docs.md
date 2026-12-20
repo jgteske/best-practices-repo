@@ -117,11 +117,18 @@ one-liners (the cheat sheets) opts out once:
 <!-- check-snippets: off - one-line reminders on purpose -->
 ```
 
-Blocks that predate the check are counted per page in
-`scripts/snippets-baseline.json`. A page may not go over its count. After moving
-a block into `examples/`, lower the count with
-`node scripts/check-snippets.mjs --update-baseline`. The check fails until you do,
-so the baseline can only shrink.
+To discuss a few lines of an example that the page already shows in full, quote
+them as an **excerpt**. The marker names the source file, and the check then
+requires every code line in the block to still be in that file. Indentation and
+trailing comments don't count, so you can annotate the excerpt. A notebook
+(`.ipynb`) works too: its cells are the source.
+
+```md
+<!-- inline-snippet: excerpt of examples/javascript/node/http-server.mjs -->
+```
+
+An excerpt can't drift from the code it quotes. If someone edits the example,
+the check names the lines in the excerpt that no longer match.
 
 ## Linting the prose
 

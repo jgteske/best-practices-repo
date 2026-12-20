@@ -105,6 +105,7 @@ and a background tab throttled to one tick per minute ends up hours wrong.
 The rule is to make every tick **derive** its value from the clock rather than
 accumulate:
 
+<!-- inline-snippet: anti-pattern and its fix, two lines out of a countdown -->
 ```js
 // ❌ drifts by exactly as much as the timers do
 remaining -= 1000;

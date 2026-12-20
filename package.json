@@ -17,9 +17,10 @@
     "check:python": "bash scripts/check-python.sh",
     "check:actions": "bash scripts/check-actions.sh",
     "check:servers": "bash scripts/check-servers.sh",
+    "check:sql": "bash scripts/check-sql.sh",
     "check:snippets": "node scripts/check-snippets.mjs",
     "check:md": "markdownlint-cli2",
-    "check": "npm run check:snippets && npm run check:md && npm run typecheck && npm run check:react && npm run check:bash && npm run check:js && npm run check:python && npm run check:actions && npm run check:servers && npm run docs:build",
+    "check": "npm run check:snippets && npm run check:md && npm run typecheck && npm run check:react && npm run check:bash && npm run check:js && npm run check:python && npm run check:actions && npm run check:sql && npm run check:servers && npm run docs:build",
     "check:react": "vitest run"
   },
   "devDependencies": {

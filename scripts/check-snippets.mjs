@@ -3,7 +3,7 @@
 // instead of importing it from examples/ with `<<<` (see docs/guide/writing-docs.md).
 //
 // A fenced block is flagged when its language is one we can check
-// (ts/tsx/js/python ...) and it is longer than MAX_INLINE_LINES lines.
+// (ts/tsx/js/python/sql ...) and it is longer than MAX_INLINE_LINES lines.
 // Deliberate inline code opts out, visibly, in the Markdown source:
 //
 //   <!-- inline-snippet: anti-pattern -->     on the line before one block
@@ -19,7 +19,7 @@ import { join, relative, sep } from "node:path";
 
 const root = join(import.meta.dirname, "..");
 const baselinePath = join(root, "scripts/snippets-baseline.json");
-const CHECKED_LANGS = new Set(["ts", "tsx", "js", "jsx", "mjs", "cjs", "python", "py"]);
+const CHECKED_LANGS = new Set(["ts", "tsx", "js", "jsx", "mjs", "cjs", "python", "py", "sql"]);
 const MAX_INLINE_LINES = 3;
 
 /** Blocks on a page that should have been `<<<` imports. */

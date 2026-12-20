@@ -35,6 +35,10 @@ It currently holds these guides:
   mistakes and the reflog, remotes and pull requests, power tools (worktrees,
   cherry-pick, bisect, autosquash, rerere), and repository setup
   (`.gitignore`, `.gitattributes`, hooks).
+- **[SQL & PostgreSQL](docs/sql)** - schema design and constraints, `NULL` and
+  join pitfalls, window functions, indexes and reading `EXPLAIN`, transactions
+  and concurrency (lost updates, `FOR UPDATE`, retries, `SKIP LOCKED`), and
+  safe migrations on live tables.
 - **[CI/CD with GitHub Actions](docs/ci)** - workflow anatomy (triggers, jobs,
   outputs, concurrency), security (least-privilege permissions, SHA pinning,
   script injection, OIDC), matrices, caching and artifacts, and reusable
@@ -56,7 +60,8 @@ parsed with `node --check` and then **actually executed**, and Python examples
 are executed, type-checked with `mypy --strict`, linted with ruff, and the real
 Poetry projects are built and installed, and GitHub Actions workflows are linted
 with actionlint (and deliberately broken ones must be rejected), and server
-examples are validated and linted (but not applied to a real server) - so the
+examples are validated and linted (but not applied to a real server), and SQL
+examples are run against a real PostgreSQL, proving each claim with assertions - so the
 examples in the docs can never silently drift from code that actually works.
 
 ## Quick start
@@ -73,6 +78,7 @@ npm run check:bash    # bash -n (+ shellcheck, if installed) over examples/bash
 npm run check:js      # node --check, then run every JavaScript example + node:test
 npm run check:python  # run every Python example; + mypy/ruff/pytest/pydantic/poetry when installed
 npm run check:actions # actionlint over .github/workflows and examples/github-actions, if installed
+npm run check:sql     # run every SQL example against PostgreSQL (PG* env vars), if reachable
 npm run check:servers # tofu validate, ansible-lint, docker build over examples/servers, if installed
 npm run check         # all of the above, useful as a single CI step
 ```

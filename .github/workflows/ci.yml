@@ -34,6 +34,19 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # A real PostgreSQL for the SQL examples (check:sql). psql is preinstalled on the runner.
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 15
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -99,6 +112,15 @@ jobs:
       # actionlint over this workflow and the examples (shellcheck is installed above).
       - name: Check workflow files
         run: npm run check:actions
+
+      # Runs every SQL example in a fresh database; each claim is an assertion.
+      - name: Check SQL examples
+        env:
+          REQUIRE_ALL_TOOLS: 1
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: npm run check:sql
 
       - name: Setup OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2

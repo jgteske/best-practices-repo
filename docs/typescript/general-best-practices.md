@@ -67,27 +67,7 @@ call sites, and often removes the need for internal casts.
 
 ## Model state with discriminated unions, not boolean flags
 
-```ts
-// Anti-pattern: which combinations of these three booleans are actually
-// valid? Nothing stops `{ isLoading: true, isError: true, data: {...} }`,
-// a combination that shouldn't be reachable but compiles fine.
-interface RequestStateBad {
-  isLoading: boolean;
-  isError: boolean;
-  data?: unknown;
-  error?: string;
-}
-
-// Recommended: the union only allows the combinations that make sense.
-// Accessing `.data` or `.error` outside the matching branch is a compile
-// error, and a `switch` on `status` gets exhaustiveness checking (see
-// "Exhaustive Checks with never").
-type RequestState<T> =
-  | { status: "idle" }
-  | { status: "loading" }
-  | { status: "success"; data: T }
-  | { status: "error"; error: string };
-```
+<<< ../../examples/typescript/general/request-state.ts
 
 Reach for this whenever a piece of state has "modes" that carry different
 data - loading states, wizard steps, parsed results that can succeed or
@@ -97,24 +77,7 @@ UI/application state instead of domain events.
 
 ## String-literal unions over `enum`, by default
 
-```ts
-// A native TS enum compiles to a runtime object and (for numeric enums)
-// allows any number to be assigned where the enum type is expected.
-enum ColorEnum {
-  Red,
-  Green,
-  Blue,
-}
-function paintBad(c: ColorEnum) {}
-paintBad(99); // compiles: any number is assignable to a numeric enum
-
-// A string-literal union has no runtime footprint, and only the exact
-// listed values are assignable.
-type Color = "red" | "green" | "blue";
-function paint(c: Color) {}
-// paint("Red");  // <- compile error: wrong case, not a valid Color
-// paint("puce"); // <- compile error: not a valid Color
-```
+<<< ../../examples/typescript/general/enums-vs-unions.ts
 
 Native `enum`s still have a place - typically when a stable, well-known
 numeric or string runtime value needs to be shared across a serialization

@@ -24,6 +24,7 @@ pipeline:
   peak memory held: one chunk at a time, not the whole file
 ```
 
+<!-- inline-snippet: simplified from the full example at the top of this page -->
 ```js
 await pipeline(
   createReadStream(logPath),   // read
@@ -83,6 +84,7 @@ line-by-line with readline:
   counted 4241 INFO, 707 WARN, 52 ERROR
 ```
 
+<!-- inline-snippet: simplified from the full example at the top of this page -->
 ```js
 const reader = createInterface({
   input: createReadStream(logPath),
@@ -108,6 +110,7 @@ which is almost always easier than implementing `_read()`:
 Readable.from a generator: row-0, row-1, row-2
 ```
 
+<!-- inline-snippet: simplified from the full example at the top of this page -->
 ```js
 async function* generateRows() {
   for await (const page of paginate()) yield* page.items;
@@ -172,6 +175,7 @@ Node also implements the WHATWG streams API (`ReadableStream`,
 `WritableStream`, `TransformStream`) - that is what a `fetch` response `.body`
 is. Convert when you need to cross between the two worlds:
 
+<!-- inline-snippet: fragment, url and dest are placeholders -->
 ```js
 import { Readable } from "node:stream";
 

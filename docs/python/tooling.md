@@ -11,6 +11,7 @@ repository passes both.
 
 Here is some plausible-looking code:
 
+<!-- inline-snippet: deliberately broken code, the input for the linters below -->
 ```python
 import os, sys
 from typing import List

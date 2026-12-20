@@ -8,8 +8,8 @@ and mutable arrays. It also underpins the recommended alternative to native
 
 ## Prefer `as const` objects over `enum`
 
-Native `enum` has real, well-known drawbacks: numeric enums accept any number
-at the type level, `const enum` breaks under isolated/transpile-only builds
+Native `enum` has real, well-known drawbacks: numeric enums accept any `number`
+value (only out-of-range literals are caught, since TypeScript 5.0), `const enum` breaks under isolated/transpile-only builds
 (esbuild, Babel, `isolatedModules`), and every enum emits runtime code that
 isn't tree-shakeable. An `as const` object plus a derived union gives you the
 same call-site ergonomics with none of those issues - and the values stay

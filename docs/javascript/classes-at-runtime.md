@@ -52,16 +52,17 @@ constructor body is entered - and parameter defaults are evaluated on entry.
 the one that causes bugs: a base constructor that calls a method the subclass
 has overridden runs that override before any of the subclass's fields exist.
 
+<!-- inline-snippet: excerpt of examples/javascript/language/class-runtime-semantics.mjs -->
 ```js
 class Renderer {
-  constructor() { console.log(this.render()); }   // ❌ calls the override
+  constructor() { this.html = this.render(); }    // ❌ calls the override
   render() { return "<base />"; }
 }
 class ButtonRenderer extends Renderer {
   label = "OK";                                    // assigned after super() returned
   render() { return `<button>${this.label}</button>`; }
 }
-new ButtonRenderer();                              // <button>undefined</button>
+assert.equal(new ButtonRenderer().html, "<button>undefined</button>");
 ```
 
 With a `#private` field it is worse than `undefined` - reading one before its

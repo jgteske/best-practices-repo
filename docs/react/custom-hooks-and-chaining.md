@@ -61,6 +61,7 @@ Chaining works *only* because every hook obeys the two rules:
 2. **Only call hooks from React functions** - components or other custom hooks,
    never from plain utility functions or event handlers.
 
+<!-- inline-snippet: anti-pattern, breaks the Rules of Hooks -->
 ```tsx
 // ❌ Wrong: conditional hook call - order changes between renders.
 function Broken({ enabled }: { enabled: boolean }) {
@@ -72,6 +73,7 @@ function Broken({ enabled }: { enabled: boolean }) {
 }
 ```
 
+<!-- inline-snippet: the fix for the anti-pattern above, shown next to it -->
 ```tsx
 // ✅ Right: call the hook unconditionally, branch on the value.
 function Fixed({ enabled }: { enabled: boolean }) {

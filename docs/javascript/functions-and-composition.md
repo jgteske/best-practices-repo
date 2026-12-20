@@ -146,6 +146,7 @@ const loadUser = harden(fetchUser);
 Every arrow is a level of indirection for the next reader and an anonymous frame
 in the stack trace:
 
+<!-- inline-snippet: anti-pattern and its fix, side by side -->
 ```js
 // ❌ Four positional arguments with no names anywhere.
 const terse = (a) => (b) => (c) => (d) => a + b + c + d;
@@ -254,6 +255,7 @@ function identity:
   memoized, called twice  81 (underlying calls: 1)
 ```
 
+<!-- inline-snippet: anti-pattern and its fix; emitter and refresh are placeholders -->
 ```js
 // ❌ The listener can never be removed - a different function object each time.
 emitter.on("tick", () => refresh());

@@ -1,7 +1,7 @@
 /**
  * Prefer `as const` objects over native `enum`.
  *
- * Native `enum` has real drawbacks: numeric enums allow any number, `const
+ * Native `enum` has real drawbacks: numeric enums allow any `number` value, `const
  * enum` breaks under isolated/transpile-only builds, and enums generate
  * runtime code that isn't tree-shakeable. An `as const` object plus a derived
  * union gives you the same ergonomics with none of those problems - and the

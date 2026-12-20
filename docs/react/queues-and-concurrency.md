@@ -11,6 +11,7 @@ worse.
 
 ## The anti-pattern
 
+<!-- inline-snippet: anti-pattern, the bug this page fixes -->
 ```tsx
 // ❌ Starts one request per file, all in the same tick.
 const onDrop = async (files: File[]) => {

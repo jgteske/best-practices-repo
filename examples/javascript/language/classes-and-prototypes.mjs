@@ -4,6 +4,8 @@
  * Run: node examples/javascript/language/classes-and-prototypes.mjs
  */
 
+import assert from "node:assert/strict";
+
 // --- Every object has a prototype; lookup walks the chain ----------------------
 
 const base = {
@@ -124,3 +126,14 @@ console.log("  count ?? 0 keeps a real zero ....", 0 ?? 99);
 
 // A guard clause reads better than a chain three levels deep - `?.` is for
 // "legitimately optional", not for hiding a shape you should have validated.
+
+// Object.freeze is shallow; freeze recursively for a truly immutable config.
+function deepFreeze(value) {
+  for (const nested of Object.values(value)) {
+    if (nested && typeof nested === "object") deepFreeze(nested);
+  }
+  return Object.freeze(value);
+}
+const frozenConfig = deepFreeze({ db: { host: "localhost" } });
+assert.throws(() => { frozenConfig.db.host = "prod"; }, TypeError); // modules are strict: writes throw
+assert.ok(Object.isFrozen(frozenConfig.db));

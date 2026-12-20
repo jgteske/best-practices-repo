@@ -4,6 +4,8 @@
  * Run: node examples/javascript/language/values-and-coercion.mjs
  */
 
+import assert from "node:assert/strict";
+
 // --- typeof over every primitive, plus the one historical bug ------------------
 
 const values = [
@@ -164,3 +166,9 @@ const tricky = { when: new Date(0), seen: new Set([1, 2]) };
 console.log("  clone keeps Date/Set .....", structuredClone(tricky).when instanceof Date, structuredClone(tricky).seen instanceof Set);
 console.log("  JSON round-trip does not .", typeof JSON.parse(JSON.stringify(tricky)).when);
 // ...but it throws on functions, and cannot clone class identity.
+
+// null vs undefined: defaults and JSON treat them differently.
+const f = (x = "default") => x;
+assert.equal(f(undefined), "default");
+assert.equal(f(null), null);                  // defaults don't trigger for null
+assert.equal(JSON.stringify({ a: undefined, b: null }), '{"b":null}');

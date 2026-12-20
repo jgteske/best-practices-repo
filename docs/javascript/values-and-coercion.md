@@ -117,12 +117,12 @@ Two consequences worth knowing: a default parameter value fires for `undefined`
 but **not** for `null`, and `JSON.stringify` drops `undefined` properties while
 keeping `null` ones.
 
+<!-- inline-snippet: excerpt of examples/javascript/language/values-and-coercion.mjs -->
 ```js
 const f = (x = "default") => x;
-f(undefined);                        // "default"
-f(null);                             // null - defaults do not trigger
-
-JSON.stringify({ a: undefined, b: null }); // '{"b":null}'
+assert.equal(f(undefined), "default");
+assert.equal(f(null), null);                  // defaults don't trigger for null
+assert.equal(JSON.stringify({ a: undefined, b: null }), '{"b":null}');
 ```
 
 ## Truthiness, `||` and `??`

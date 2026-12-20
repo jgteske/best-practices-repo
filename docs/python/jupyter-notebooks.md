@@ -79,6 +79,7 @@ The example notebook doesn't define its logic in cells. It imports it:
 
 The notebook itself is short:
 
+<!-- inline-snippet: excerpt of examples/python/notebooks/sales_exploration.ipynb -->
 ```python
 # [1]
 %load_ext autoreload
@@ -111,6 +112,8 @@ summary(list(totals.values()))
 ```
 {'mean': 2328.3, 'median': 2330.0, 'stdev': 177.5}
 ```
+<!-- inline-snippet: excerpt of examples/python/notebooks/sales_exploration.ipynb -->
+
 ```python
 # [6]
 best_month = max(totals, key=totals.__getitem__)
@@ -175,6 +178,7 @@ $ jupytext --to py:percent sales_exploration.ipynb
 [jupytext] Writing sales_exploration.py in format py:percent
 ```
 
+<!-- inline-snippet: excerpt of examples/python/notebooks/sales_exploration.ipynb -->
 ```python
 # %% [markdown]
 # ## Setup

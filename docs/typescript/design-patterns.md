@@ -32,6 +32,7 @@ functions and the context object holding them is a lookup table.
 This is the shape being replaced - not wrong, just four times the code for the
 same behaviour:
 
+<!-- inline-snippet: the classic form, for contrast with the example above -->
 ```ts
 // the classic form: an interface, N implementations, and a context
 interface PricingStrategy { price(cents: number): number; }
@@ -147,6 +148,7 @@ complete.
 a conditional type only once every required step is present. Calling it early
 is a compile error, not a runtime one:
 
+<!-- inline-snippet: compile-error demo -->
 ```ts
 // ❌ Property 'build' does not exist on type 'QueryBuilder<"from">'.
 createQueryBuilder().from("users").build();

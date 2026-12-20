@@ -22,6 +22,7 @@ the object.
 **There is no `this` to lose.** This is the one that bites, because the
 compiler cannot see it:
 
+<!-- inline-snippet: anti-pattern and its fix; the objects are placeholders -->
 ```ts
 // ❌ compiles; throws at runtime
 setTimeout(counter.increment, 100);
@@ -129,6 +130,7 @@ factory exists, which is the same guarantee the
 The obvious implementation does not compile, and the error is baffling the
 first time:
 
+<!-- inline-snippet: compile-error demo -->
 ```ts
 // ❌ Argument of type 'WidgetSpec' is not assignable to parameter of type 'never'.
 //    The intersection '… & … & …' was reduced to 'never' because property

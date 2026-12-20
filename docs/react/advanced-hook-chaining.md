@@ -15,6 +15,7 @@ The fix is a single foundation layer that every timing hook chains on top of.
 
 ## The anti-pattern: a stale, self-resetting timer
 
+<!-- inline-snippet: anti-pattern, the bug this page fixes -->
 ```tsx
 // ❌ Wrong on both counts.
 function Autosave({ draft, onSave }: { draft: string; onSave: (d: string) => void }) {

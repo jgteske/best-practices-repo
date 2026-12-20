@@ -111,8 +111,8 @@ AbortSignal.timeout(ms)])` combines "the caller gave up" with "this took too
 long". See [the event loop page](./event-loop-and-async#cancellation).
 
 **Consume or cancel every body.** A response body is a stream holding a socket
-open. If you check the status and return early, call `await response.body?.cancel()`
-- otherwise the connection is not returned to the pool and you leak it, slowly,
+open. If you check the status and return early, call `await response.body?.cancel()` -
+otherwise the connection is not returned to the pool and you leak it, slowly,
 under load.
 
 **Keep-alive is on by default** in Node's fetch, so repeated requests to the same

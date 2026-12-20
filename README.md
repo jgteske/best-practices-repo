@@ -65,6 +65,8 @@ examples in the docs can never silently drift from code that actually works.
 npm install
 npm run docs:dev      # local dev server, http://localhost:5173
 npm run docs:build    # build the static site to docs/.vitepress/dist
+npm run check:snippets # fail on runnable code pasted inline instead of imported from examples/
+npm run check:md      # markdownlint over the docs (.markdownlint-cli2.jsonc)
 npm run typecheck     # type-check every TypeScript/TSX example under examples/
 npm run check:react   # run the React component tests (Vitest + Testing Library, jsdom)
 npm run check:bash    # bash -n (+ shellcheck, if installed) over examples/bash

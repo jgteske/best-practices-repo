@@ -51,8 +51,8 @@ flowchart LR
 
 ## When is the API *ready*? Model readiness explicitly
 
-If a context sets up something asynchronously - a connection, a token, a client
-- consumers must not call it before it exists. Encode that in the type as a
+If a context sets up something asynchronously - a connection, a token, a client -
+consumers must not call it before it exists. Encode that in the type as a
 **discriminated union**, so the "ready" methods only exist on the ready variant
 and the compiler forces the check.
 

@@ -104,3 +104,36 @@ Fenced code blocks are still the right choice for two things: an
 **anti-pattern** (deliberately broken code that must not be checked), and
 **illustrative one-liners** that are not a complete, runnable file - the
 command tables throughout the Linux guide, for example.
+
+`npm run check:snippets` (`scripts/check-snippets.mjs`) enforces this: a fenced
+`ts`/`tsx`/`js`/`python` block longer than three lines fails the build. A block
+that is inline on purpose says why, on the line before it, and a page made of
+one-liners (the cheat sheets) opts out once:
+
+```md
+<!-- inline-snippet: anti-pattern, must not compile -->
+
+<!-- check-snippets: off - one-line reminders on purpose -->
+```
+
+Blocks that predate the check are counted per page in
+`scripts/snippets-baseline.json`. A page may not go over its count. After moving
+a block into `examples/`, lower the count with
+`node scripts/check-snippets.mjs --update-baseline`. The check fails until you do,
+so the baseline can only shrink.
+
+## Linting the prose
+
+`npm run check:md` runs [markdownlint](https://github.com/DavidAnson/markdownlint)
+over every page. `.markdownlint-cli2.jsonc` lists the rules that are turned off
+because they conflict with VitePress or this repo's style, each with the reason.
+Everything else uses the defaults, and that catches real rendering bugs. A
+common one is a wrapped line that starts with `- `, which turns the rest of the
+sentence into a bullet.
+
+External links are checked weekly by `.github/workflows/links.yml`
+([lychee](https://github.com/lycheeverse/lychee)), not on every pull request,
+so a site that is briefly down cannot block a merge. Run it by hand from the
+Actions tab, or locally with `lychee 'docs/**/*.md'` if it is installed.
+Internal links need no extra tool, because `vitepress build` already fails on a
+dead one.

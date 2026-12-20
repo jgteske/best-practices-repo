@@ -1,5 +1,7 @@
 # JavaScript & Node Cheat Sheet
 
+<!-- check-snippets: off - one-line reminders on purpose; each links to the checked example -->
+
 One-line reminders, grouped by the question you are trying to answer. Each
 section links to the page with the full explanation.
 

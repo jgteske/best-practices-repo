@@ -81,6 +81,7 @@ whole thing:
 <<< ../../examples/react/performance/performance.test.tsx#test-memo{tsx}
 
 ::: v-pre
+
 | Prop | New every render? | Make it stable with |
 | --- | --- | --- |
 | `onSelect={(id) => ...}` | yes, a new function | `useCallback` (or move it outside the component) |
@@ -88,6 +89,7 @@ whole thing:
 | `items={data.filter(...)}` | yes, a new array | `useMemo` with the inputs as deps |
 | `items={items}` (from props/state) | no | nothing |
 | `children={<Child />}` | yes, a new element | `memo` can't help. Prefer fix 2 |
+
 :::
 
 This is the main legitimate use of `useCallback` and `useMemo`. They exist to

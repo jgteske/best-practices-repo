@@ -24,8 +24,8 @@ to have the linter flag every unhandled promise for you.
 
 ::: tip Parallel vs sequential
 `await` inside a `for` loop runs iterations **one at a time**. If the
-iterations are independent, start them all first and `await Promise.all(...)`
-- often a multiplier on throughput for free. The example file shows both.
+iterations are independent, start them all first and `await Promise.all(...)` -
+often a multiplier on throughput for free. The example file shows both.
 :::
 
 ## Pick the combinator whose result type you want

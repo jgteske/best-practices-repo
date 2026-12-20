@@ -133,8 +133,8 @@ iterators:
 `function*` returns a generator: calling it runs nothing, and each `yield`
 suspends until the consumer asks for the next value. That laziness is what lets
 `naturals()` be an infinite sequence that `take(…, 5)` can safely consume, and
-what makes generators the natural fit for paging an API or walking a large file
-- see [async iterators](./event-loop-and-async#async-iterators) for the
+what makes generators the natural fit for paging an API or walking a large file -
+see [async iterators](./event-loop-and-async#async-iterators) for the
 `await`-able version.
 
 `yield*` delegates to another iterable, which is how the `Playlist` class in the

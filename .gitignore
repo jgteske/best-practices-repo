@@ -27,3 +27,4 @@ dist/
 *.tfstate.*
 *.tfvars
 tfplan
+tasks/

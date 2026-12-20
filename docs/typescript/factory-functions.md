@@ -139,8 +139,8 @@ function createWidget(spec: WidgetSpec): Widget {
 ```
 
 Indexing with a union key produces a **union of function types**, and calling a
-union requires an argument assignable to the *intersection* of their parameters
-- which for a discriminated union is `never`. The generic signature in the
+union requires an argument assignable to the *intersection* of their parameters -
+which for a discriminated union is `never`. The generic signature in the
 example fixes it by tying the spec's `kind` to the same `K` the factory was
 registered under; a plain `switch` also works. The
 [visitor section](./design-patterns#visitor-a-union-and-a-function) generalises

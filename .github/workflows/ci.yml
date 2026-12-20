@@ -10,6 +10,7 @@ on:
       - "package-lock.json"
       - "tsconfig.json"
       - "vitest.config.ts"
+      - ".markdownlint-cli2.jsonc"
       - "scripts/**"
       - ".github/workflows/**"
   # Check again and deploy whenever the docs, examples, or configs change on main.
@@ -52,6 +53,14 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # Fails if a page pastes checkable code inline instead of importing it from examples/.
+      - name: Check docs snippets
+        run: npm run check:snippets
+
+      # markdownlint over the docs; .markdownlint-cli2.jsonc says which rules are off and why.
+      - name: Lint Markdown
+        run: npm run check:md
 
       - name: Type-check examples
         run: npm run typecheck

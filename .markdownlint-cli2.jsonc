@@ -1,0 +1,32 @@
+// Prose lint for the docs: `npm run check:md`. Rules that fight VitePress or this
+// repo's house style are off, each with the reason; everything else is the default.
+{
+  "globs": ["docs/**/*.md", "README.md", "AGENTS.md", "CLAUDE.md"],
+  "ignores": ["docs/.vitepress/**", "node_modules/**"],
+  "config": {
+    "default": true,
+    // Prose is wrapped by hand near 80; tables, links and imports can't be.
+    "MD013": false,
+    // VitePress pages use HTML and Vue components on purpose.
+    "MD033": false,
+    // A fence without a language is how pages show program output.
+    "MD040": false,
+    // Overview pages use bold run-in labels, not extra headings.
+    "MD036": false,
+    // A `<<<` snippet import between list items restarts the numbering in the linter's eyes only.
+    "MD029": false,
+    // VitePress slugs headings that start with a digit as `#_2-...`, which the linter doesn't know.
+    "MD051": false,
+    // Shown commands may carry a `$` prompt without output.
+    "MD014": false,
+    // Quoted `git status --short` output has meaningful spaces (`A `, ` M`) and tabs.
+    "MD038": false,
+    "MD010": { "code_blocks": false },
+    // VitePress `:::` containers and notebook cell/output pairs keep fences tight; it renders the same.
+    "MD031": false,
+    // Reads `__init__` in `<<<` import paths as bold.
+    "MD050": false,
+    // Headings may end with a full stop when they are a sentence.
+    "MD026": { "punctuation": ",;:!" }
+  }
+}

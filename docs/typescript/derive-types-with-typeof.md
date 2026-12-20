@@ -48,8 +48,8 @@ convenient:
 
 `typeof`-derived types are best for **internal, implementation-owned**
 shapes: return values, local config, an app's own data structures. They are
-the wrong tool for shapes that come from **outside the codebase's control**
-- a public API contract, a database schema, a wire format shared with
+the wrong tool for shapes that come from **outside the codebase's control** -
+a public API contract, a database schema, a wire format shared with
 another team. Those should be declared explicitly (or generated from a
 schema/OpenAPI spec/proto file) so the type is a contract the implementation
 is checked *against*, not a reflection of whatever the implementation

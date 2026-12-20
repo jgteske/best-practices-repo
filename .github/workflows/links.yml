@@ -1,0 +1,40 @@
+name: Links
+
+# External links rot without any commit touching them, so this runs on a
+# schedule rather than on pull requests (a flaky site must not block a merge).
+# Internal links are already checked by `vitepress build` (dead links fail it).
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  external-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # Only http(s) links; loopback and example.* hosts are placeholders in the docs.
+      # --root-dir turns root-relative page links (/javascript/...) into file links,
+      # which --scheme then skips instead of reporting them as unresolvable.
+      # 429 (rate limited) is not a broken link.
+      - name: Check external links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          fail: true
+          args: >-
+            --no-progress
+            --scheme https --scheme http
+            --root-dir ${{ github.workspace }}/docs
+            --exclude-loopback
+            --exclude '^https?://([a-z0-9-]+\.)*example\.(com|org|net)'
+            --accept '200..=299,429'
+            --max-concurrency 8
+            'docs/**/*.md' README.md

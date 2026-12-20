@@ -78,7 +78,7 @@ up as an npm script and included in `npm run check`:
 | `examples/typescript`, `examples/react` | `tsc --noEmit` against `tsconfig.json` | `npm run typecheck` |
 | `examples/react/**/*.test.tsx` | **runs** the tests with Vitest + Testing Library in jsdom (`vitest.config.ts`) | `npm run check:react` |
 | `examples/bash` | `bash -n` on every `.sh`, plus `shellcheck` when it is installed; then **executes** the scripts marked `# check-bash: run` | `npm run check:bash` |
-| `examples/javascript` | `node --check` on every `.mjs`/`.cjs`, then **executes** each runnable file, then `node --test` | `npm run check:js` |
+| `examples/javascript`, `examples/web` | `node --check` on every `.mjs`/`.cjs`, then **executes** each runnable file, then `node --test` | `npm run check:js` |
 | `examples/python` | compiles and **executes** every standalone `.py`; when installed: `mypy --strict` (plus every quoted `<- mypy:` error), ruff, pytest, notebook execution, and building/installing the Poetry projects | `npm run check:python` |
 | `examples/github-actions` | `actionlint` (with shellcheck on `run:` steps) over the example workflows and `.github/workflows`; every `must-fail/` fixture must be **rejected** with the errors its `# expect-error:` lines name | `npm run check:actions` |
 | `examples/sql` | **runs** every `.sql` file in a fresh PostgreSQL database with `psql -v ON_ERROR_STOP=1`. Claims are `check_that()` / `check_fails()` / `plan_uses()` calls from `_checks.sql`. Skipped without a server, except in CI | `npm run check:sql` |

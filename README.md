@@ -39,6 +39,9 @@ It currently holds these guides:
   join pitfalls, window functions, indexes and reading `EXPLAIN`, transactions
   and concurrency (lost updates, `FOR UPDATE`, retries, `SKIP LOCKED`), and
   safe migrations on live tables.
+- **[Web Security & APIs](docs/web)** - injection (shell, paths, HTML), password
+  hashing and sessions, security headers, CSP, CORS and CSRF, and HTTP API design
+  (problem+json errors, cursor pagination, idempotency keys, `ETag`/`If-Match`).
 - **[CI/CD with GitHub Actions](docs/ci)** - workflow anatomy (triggers, jobs,
   outputs, concurrency), security (least-privilege permissions, SHA pinning,
   script injection, OIDC), matrices, caching and artifacts, and reusable
@@ -75,7 +78,7 @@ npm run check:md      # markdownlint over the docs (.markdownlint-cli2.jsonc)
 npm run typecheck     # type-check every TypeScript/TSX example under examples/
 npm run check:react   # run the React component tests (Vitest + Testing Library, jsdom)
 npm run check:bash    # bash -n (+ shellcheck, if installed) over examples/bash
-npm run check:js      # node --check, then run every JavaScript example + node:test
+npm run check:js      # node --check, then run every JavaScript (and examples/web) example + node:test
 npm run check:python  # run every Python example; + mypy/ruff/pytest/pydantic/poetry when installed
 npm run check:actions # actionlint over .github/workflows and examples/github-actions, if installed
 npm run check:sql     # run every SQL example against PostgreSQL (PG* env vars), if reachable

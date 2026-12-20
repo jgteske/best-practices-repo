@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Verifies every JavaScript example under examples/javascript/:
+# Verifies every JavaScript example under examples/javascript/ and examples/web/:
 #   * `node --check` parses each .mjs/.cjs file (always runs, no dependencies)
 #   * every example is then actually executed and must exit 0
 #   * `node --test` runs the *.test.mjs files, then the *.test.ts files
@@ -21,7 +21,7 @@ cd "$(dirname -- "$0")/.."
 # Seconds any single example may run before it is considered hung.
 readonly RUN_TIMEOUT=60
 
-mapfile -t sources < <(find examples/javascript -type f \( -name '*.mjs' -o -name '*.cjs' \) | sort)
+mapfile -t sources < <(find examples/javascript examples/web -type f \( -name '*.mjs' -o -name '*.cjs' \) | sort)
 
 if (( ${#sources[@]} == 0 )); then
   echo "no JavaScript examples found under examples/javascript" >&2

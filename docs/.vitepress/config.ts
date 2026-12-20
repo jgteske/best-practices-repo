@@ -194,6 +194,7 @@ export default withMermaid(defineConfig({
       { text: "Python", link: "/python/" },
       { text: "Linux", link: "/linux/" },
       { text: "Git", link: "/git/" },
+      { text: "SQL", link: "/sql/" },
       { text: "CI/CD", link: "/ci/" },
       { text: "Servers", link: "/servers/" },
       { text: "AI", link: "/ai/" },
@@ -334,6 +335,27 @@ export default withMermaid(defineConfig({
         {
           text: "Reference",
           items: [{ text: "Git Cheat Sheet", link: "/git/cheatsheet" }],
+        },
+      ],
+      "/sql/": [
+        {
+          text: "SQL & PostgreSQL",
+          items: [{ text: "Overview", link: "/sql/" }],
+        },
+        {
+          text: "Data & Queries",
+          items: [
+            { text: "Schema & Constraints", link: "/sql/schema-and-constraints" },
+            { text: "Queries & NULLs", link: "/sql/queries-and-nulls" },
+            { text: "Indexes & EXPLAIN", link: "/sql/indexes-and-explain" },
+          ],
+        },
+        {
+          text: "Running in Production",
+          items: [
+            { text: "Transactions & Concurrency", link: "/sql/transactions-and-concurrency" },
+            { text: "Safe Migrations", link: "/sql/safe-migrations" },
+          ],
         },
       ],
       "/ci/": [

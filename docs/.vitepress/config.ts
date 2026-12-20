@@ -195,6 +195,7 @@ export default withMermaid(defineConfig({
       { text: "Linux", link: "/linux/" },
       { text: "Git", link: "/git/" },
       { text: "SQL", link: "/sql/" },
+      { text: "Web & APIs", link: "/web/" },
       { text: "CI/CD", link: "/ci/" },
       { text: "Servers", link: "/servers/" },
       { text: "AI", link: "/ai/" },
@@ -356,6 +357,24 @@ export default withMermaid(defineConfig({
             { text: "Transactions & Concurrency", link: "/sql/transactions-and-concurrency" },
             { text: "Safe Migrations", link: "/sql/safe-migrations" },
           ],
+        },
+      ],
+      "/web/": [
+        {
+          text: "Web Security & APIs",
+          items: [{ text: "Overview", link: "/web/" }],
+        },
+        {
+          text: "Security",
+          items: [
+            { text: "Injection", link: "/web/injection" },
+            { text: "Passwords & Sessions", link: "/web/passwords-and-sessions" },
+            { text: "Headers, CORS & CSRF", link: "/web/headers-cors-csrf" },
+          ],
+        },
+        {
+          text: "APIs",
+          items: [{ text: "API Design", link: "/web/api-design" }],
         },
       ],
       "/ci/": [

@@ -429,6 +429,14 @@ export default withMermaid(defineConfig({
           items: [{ text: "Overview", link: "/ai/" }],
         },
         {
+          text: "Claude Code",
+          items: [
+            { text: "Claude Code in a Repository", link: "/ai/claude-code-setup" },
+            { text: "Hooks", link: "/ai/claude-code-hooks" },
+            { text: "Skills, Subagents & MCP", link: "/ai/claude-code-skills-and-mcp" },
+          ],
+        },
+        {
           text: "Paperclip",
           items: [
             { text: "Installing Paperclip", link: "/ai/paperclip-install" },

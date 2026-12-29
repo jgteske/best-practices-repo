@@ -40,7 +40,8 @@ It currently holds these guides:
   and concurrency (lost updates, `FOR UPDATE`, retries, `SKIP LOCKED`), and
   safe migrations on live tables.
 - **[Web Security & APIs](docs/web)** - injection (shell, paths, HTML), password
-  hashing and sessions, security headers, CSP, CORS and CSRF, and HTTP API design
+  hashing and sessions, security headers, CSP, CORS and CSRF, how encryption and
+  HTTPS work and running HTTPS for your own sites, and HTTP API design
   (problem+json errors, cursor pagination, idempotency keys, `ETag`/`If-Match`).
 - **[CI/CD with GitHub Actions](docs/ci)** - workflow anatomy (triggers, jobs,
   outputs, concurrency), security (least-privilege permissions, SHA pinning,

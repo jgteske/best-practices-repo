@@ -373,6 +373,14 @@ export default withMermaid(defineConfig({
           ],
         },
         {
+          text: "HTTPS & Encryption",
+          items: [
+            { text: "How Encryption Works", link: "/web/encryption" },
+            { text: "How HTTPS Works", link: "/web/https" },
+            { text: "HTTPS for Your Own Sites", link: "/web/managing-https" },
+          ],
+        },
+        {
           text: "APIs",
           items: [{ text: "API Design", link: "/web/api-design" }],
         },

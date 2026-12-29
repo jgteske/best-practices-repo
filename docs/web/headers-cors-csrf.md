@@ -29,7 +29,7 @@ load further scripts, so bundlers and lazy loading keep working.
 
 | Header | Effect |
 | --- | --- |
-| `Strict-Transport-Security` | the browser uses HTTPS only for this host from now on, so it can't be downgraded to HTTP |
+| `Strict-Transport-Security` | the browser uses HTTPS only for this host from now on, so it can't be downgraded to HTTP. [Raise it in steps](./managing-https#make-https-the-only-way-in) |
 | `X-Content-Type-Options: nosniff` | the browser trusts `Content-Type` instead of guessing, so an uploaded `.txt` can't run as a script |
 | `Referrer-Policy: strict-origin-when-cross-origin` | other sites see your origin, not full URLs that may contain tokens or ids |
 | `frame-ancestors 'none'` (CSP) | no other site can put your page in a frame. Replaces `X-Frame-Options` |

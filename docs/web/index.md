@@ -15,8 +15,8 @@ The examples under
 are executed by `npm run check:js`. Each one **reproduces the attack first**,
 for example a shell command that creates a file or a `../` that reads a
 secret. Then it shows the fix blocking it, with `node:assert` on both. The HTTP
-examples start a real `node:http` server on a free port and call it with
-`fetch`.
+examples start a real server on a free port and send it requests. The HTTPS one
+also needs the `openssl` command, to create its test certificates.
 
 ## What's covered
 
@@ -27,6 +27,9 @@ examples start a real `node:http` server on a free port and call it with
 | [Injection](./injection) | Shell commands (`exec` vs `execFile`), path traversal, HTML escaping, and `javascript:` URLs. SQL injection is on the [SQLite page](/javascript/sqlite#why-sql-injection). |
 | [Passwords & Sessions](./passwords-and-sessions) | scrypt hashing with stored parameters, constant-time comparison, login without user enumeration, hashed session tokens, cookie attributes. |
 | [Headers, CORS & CSRF](./headers-cors-csrf) | A nonce-based CSP, HSTS and friends, CORS with an allow-list and `Vary: Origin`, preflights, and Origin checks against CSRF. |
+| [How Encryption Works](./encryption) | Encryption, key exchange and signatures, encrypting stored data, key rotation, and tools for files and secrets. |
+| [How HTTPS Works](./https) | What HTTPS protects and what it doesn't, the TLS handshake, and what a certificate proves. |
+| [HTTPS for Your Own Sites](./managing-https) | Choosing a tool, setup with Caddy, renewal and monitoring, HSTS rollout, and troubleshooting. |
 | [API Design](./api-design) | Status codes, problem+json errors, validation errors, cursor pagination, idempotency keys, and `ETag`/`If-Match`. |
 
 </div>

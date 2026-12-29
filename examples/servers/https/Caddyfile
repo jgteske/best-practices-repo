@@ -1,0 +1,21 @@
+{
+	# The CA can contact you here about problems with your certificates.
+	email admin@example.com
+}
+
+# One canonical address. Both names need a DNS record pointing at this server.
+www.example.com {
+	redir https://example.com{uri} permanent
+}
+
+# A public hostname is all it takes: Caddy gets the certificate, renews it,
+# and redirects http:// to https://.
+example.com {
+	encode zstd gzip
+
+	# Browsers remember this, so start with 5 minutes and raise it once everything works.
+	header Strict-Transport-Security "max-age=300"
+
+	# The app listens on localhost only. Nobody can reach it without going through HTTPS.
+	reverse_proxy 127.0.0.1:3000
+}

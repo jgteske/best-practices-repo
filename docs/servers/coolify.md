@@ -46,7 +46,8 @@ the server, so treat it like SSH access.
   host. A [non-root user](https://coolify.io/docs/knowledge-base/server/non-root-user)
   is possible but experimental, and it needs passwordless sudo for everything, so
   it doesn't reduce privilege.
-- **Ports 80 and 443** for the proxy and for issuing certificates.
+- **Ports 80 and 443** for the proxy and for
+  [issuing certificates](/web/managing-https#how-the-certificate-gets-issued).
 - **Docker**, which the installer sets up, including log rotation in
   `/etc/docker/daemon.json`. Leave Docker's installation to Coolify rather than
   adding an Ansible role that fights it.

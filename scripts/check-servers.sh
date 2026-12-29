@@ -4,6 +4,7 @@
 #   * terraform/: fmt, init (no backend) and validate, with tofu or terraform
 #   * ansible/:   ansible-playbook --syntax-check, then ansible-lint
 #   * docker/:    docker compose config, then docker build
+#   * https/:     caddy validate, in the official image
 #
 # Each tool is optional locally (like shellcheck). CI sets REQUIRE_ALL_TOOLS=1,
 # so a missing tool fails there instead of silently skipping a check.
@@ -74,6 +75,10 @@ if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
     BETTER_AUTH_SECRET=test PAPERCLIP_AGENT_JWT_SECRET=test \
     PAPERCLIP_TOOL_ACTION_SIGNING_SECRET=test PAPERCLIP_SECRETS_MASTER_KEY=test \
     docker compose -f "$ROOT/paperclip/compose.yaml" config --quiet
+  step "caddy validate" docker run --rm --network none \
+    --volume "$PWD/$ROOT/https/Caddyfile:/etc/caddy/Caddyfile:ro" \
+    caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7 \
+    caddy validate --config /etc/caddy/Caddyfile
 else
   missing "a running docker daemon"
 fi

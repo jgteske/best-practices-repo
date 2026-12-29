@@ -33,7 +33,8 @@ with these, and alert only on what someone has to act on:
   down with it, so use an external service for each public URL.
 - **Disk usage**, with an alert at around 80%. Full disks cause outages that are
   easy to prevent.
-- **TLS certificate expiry**, which many uptime services can check.
+- **TLS certificate expiry**, which many uptime services can check. See
+  [renewal](/web/managing-https#renewal-automate-it-then-watch-it).
 - **Backup success.** A heartbeat check that alerts when a backup *doesn't* report
   in also catches a backup job that stopped running altogether.
 - **Coolify notifications** for failed deployments and backups. Configure a channel
